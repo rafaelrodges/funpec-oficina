@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUNPEC 5.0 · Oficina de Alinhamento dos Eixos</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#F5F6F8;color:#1a1a2e;min-height:100vh}
+header{background:#1F3A5F;color:#fff;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+header h1{font-size:16px;font-weight:600;letter-spacing:.01em}
+header span{font-size:12px;opacity:.7}
+.nav{display:flex;gap:6px;flex-wrap:wrap;padding:14px 32px 0;background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:53px;z-index:99}
+.nav-btn{padding:8px 16px;font-size:13px;font-weight:500;border:none;border-bottom:3px solid transparent;background:transparent;color:#6b7280;cursor:pointer;transition:all .15s;border-radius:0;display:flex;align-items:center;gap:6px}
+.nav-btn:hover{color:#1F3A5F;background:#F5F6F8}
+.nav-btn.active{color:#1F3A5F;border-bottom-color:#E6650A;font-weight:600}
+.progress-bar{height:3px;background:#e5e7eb;position:sticky;top:101px;z-index:98}
+.progress-fill{height:100%;background:#E6650A;transition:width .35s ease}
+main{max-width:1100px;margin:0 auto;padding:28px 24px 60px}
+.frame{display:none}
+.frame.active{display:block}
+.frame-header{margin-bottom:1.5rem}
+.frame-title{font-size:22px;font-weight:700;color:#1F3A5F;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.frame-sub{font-size:14px;color:#6b7280;line-height:1.6}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.02em}
+.badge-blue{background:#dbeafe;color:#1e40af}
+.badge-purple{background:#ede9fe;color:#5b21b6}
+.badge-teal{background:#d1fae5;color:#065f46}
+.badge-amber{background:#fef3c7;color:#92400e}
+.badge-gray{background:#f3f4f6;color:#374151}
+.badge-orange{background:#ffedd5;color:#9a3412}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:14px}
+.card-title{font-size:13px;font-weight:600;color:#6b7280;margin-bottom:12px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.04em}
+textarea{width:100%;font-size:13px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;color:#1a1a2e;resize:vertical;font-family:inherit;min-height:80px;line-height:1.6;transition:border .15s}
+textarea:focus{outline:none;border-color:#1F3A5F;background:#fff}
+input[type=text]{width:100%;font-size:13px;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;color:#1a1a2e;font-family:inherit;transition:border .15s}
+input[type=text]:focus{outline:none;border-color:#1F3A5F;background:#fff}
+select{font-size:12px;padding:6px 10px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;color:#374151;cursor:pointer;font-family:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.label{font-size:12px;color:#6b7280;margin-bottom:5px;font-weight:600;letter-spacing:.02em}
+.eixo-num{width:28px;height:28px;border-radius:50%;background:#1F3A5F;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.eixo-pill{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;border:1px solid #e5e7eb;background:#f9fafb;margin-bottom:8px;font-size:13px;cursor:pointer;transition:background .12s}
+.eixo-pill:hover{background:#EFF6FF}
+.tag{font-size:12px;padding:4px 12px;border-radius:20px;border:1px solid #d1d5db;color:#374151;background:#f9fafb;cursor:pointer;transition:all .12s;user-select:none;font-weight:500}
+.tag.sel{background:#1F3A5F;color:#fff;border-color:#1F3A5F}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.post-it-area{min-height:90px;border:1.5px dashed #d1d5db;border-radius:8px;padding:8px;background:#fafafa}
+.post-it{border-radius:6px;padding:8px 10px;font-size:12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;word-break:break-word;line-height:1.5}
+.post-it.c-yellow{background:#FFF9C4;color:#5a4000;border-left:3px solid #f59e0b}
+.post-it.c-green{background:#DCFCE7;color:#14532d;border-left:3px solid #22c55e}
+.post-it.c-blue{background:#DBEAFE;color:#1e3a8a;border-left:3px solid #3b82f6}
+.post-it.c-coral{background:#FFE4D6;color:#7c2d12;border-left:3px solid #f97316}
+.post-it.c-purple{background:#EDE9FE;color:#3b0764;border-left:3px solid #a855f7}
+.post-it.c-teal{background:#CCFBF1;color:#134e4a;border-left:3px solid #14b8a6}
+.post-it-del{color:#9ca3af;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0;transition:color .1s}
+.post-it-del:hover{color:#ef4444}
+.add-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.add-row input{flex:1}
+.btn-add{padding:8px 14px;font-size:12px;font-weight:600;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#374151;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;transition:all .12s}
+.btn-add:hover{background:#1F3A5F;color:#fff;border-color:#1F3A5F}
+.color-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px;padding:10px 14px;background:#f9fafb;border-radius:8px;border:1px solid #e5e7eb}
+.color-option{display:flex;align-items:center;gap:6px;cursor:pointer;padding:4px 8px;border-radius:6px;border:2px solid transparent;transition:all .12s;font-size:12px;font-weight:500;color:#374151}
+.color-option:hover{background:#fff}
+.color-option.active-color{border-color:#1F3A5F;background:#fff}
+.color-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.parking-item{display:grid;grid-template-columns:32px 1fr 200px 110px 90px;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid #f3f4f6}
+.parking-num{width:28px;height:28px;border-radius:50%;background:#f3f4f6;color:#374151;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btn-main{width:100%;margin-top:20px;padding:12px;font-size:14px;font-weight:600;border:none;border-radius:10px;background:#1F3A5F;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s}
+.btn-main:hover{background:#2E5A88}
+.btn-secondary{width:100%;margin-top:10px;padding:11px;font-size:13px;font-weight:500;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#374151;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s}
+.btn-secondary:hover{background:#f3f4f6}
+.cols-5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.eixo-col-head{font-size:11px;font-weight:700;text-align:center;padding:8px 6px;background:#EFF6FF;border-radius:8px;margin-bottom:6px;line-height:1.4;color:#1e40af;border:1px solid #dbeafe}
+.setor-label{font-size:12px;font-weight:700;color:#1F3A5F;margin-bottom:6px;padding:6px 10px;background:#EFF6FF;border-radius:6px}
+.matriz-cell textarea{min-height:64px;font-size:12px}
+.temp-btn{width:48px;height:48px;font-size:20px;font-weight:700;border:2px solid #e5e7eb;border-radius:10px;background:#fff;color:#6b7280;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.temp-btn:hover{border-color:#1F3A5F;color:#1F3A5F}
+.temp-btn.sel{background:#1F3A5F;color:#fff;border-color:#1F3A5F}
+.info-box{background:#EFF6FF;border:1px solid #bfdbfe;border-radius:10px;padding:14px 16px;font-size:13px;color:#1e40af;display:flex;gap:10px;align-items:flex-start;margin-top:16px}
+.eixo-card{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #1F3A5F;border-radius:0 12px 12px 0;padding:18px 20px;margin-bottom:14px}
+.eixo-card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eixo-card-name{font-size:14px;font-weight:700;color:#1F3A5F}
+.section-divider{border:none;border-top:1px solid #f3f4f6;margin:20px 0}
+@media(max-width:700px){
+  .grid3{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .cols-5{grid-template-columns:1fr 1fr}
+  .parking-item{grid-template-columns:28px 1fr}
+  header h1{font-size:14px}
+  main{padding:16px 12px 48px}
+  .nav{padding:10px 12px 0}
+  .nav-btn{font-size:12px;padding:6px 10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><i class="ti ti-atom"></i> FUNPEC 5.0 · Oficina de Alinhamento dos Eixos de Inovação</h1>
+  <span id="progress-label">Frame 0 de 6</span>
+</header>
+
+<nav class="nav" role="navigation" aria-label="Frames da oficina">
+  <button class="nav-btn active" onclick="go(0)"><i class="ti ti-home"></i> Capa</button>
+  <button class="nav-btn" onclick="go(1)"><i class="ti ti-layout-columns"></i> F1 · Eixos <span class="badge badge-blue" style="margin-left:4px">30 min</span></button>
+  <button class="nav-btn" onclick="go(2)"><i class="ti ti-message-question"></i> F2 · Perguntas <span class="badge badge-purple" style="margin-left:4px">1h30</span></button>
+  <button class="nav-btn" onclick="go(3)"><i class="ti ti-table"></i> F3A · Setor→Eixo <span class="badge badge-teal" style="margin-left:4px">2h</span></button>
+  <button class="nav-btn" onclick="go(4)"><i class="ti ti-table"></i> F3B · Eixo→Fundação <span class="badge badge-teal" style="margin-left:4px">2h</span></button>
+  <button class="nav-btn" onclick="go(5)"><i class="ti ti-star"></i> F4 · Síntese <span class="badge badge-amber" style="margin-left:4px">1h</span></button>
+  <button class="nav-btn" onclick="go(6)"><i class="ti ti-parking"></i> Parking lot <span class="badge badge-gray" style="margin-left:4px" id="pl-count">3</span></button>
+</nav>
+<div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+<main>
+
+<!-- ══ F0 · CAPA ══ -->
+<section class="frame active" id="f0" aria-label="Capa">
+  <div class="frame-header">
+    <div class="frame-title"><i class="ti ti-atom" style="color:#E6650A"></i> FUNPEC 5.0</div>
+    <div class="frame-sub">Oficina de Alinhamento dos Eixos de Inovação · 20–25 diretores e coordenadores</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-target"></i> Visão de futuro — Uma FUNPEC:</div>
+    <div class="tag-row" id="visao-tags">
+      <span class="tag sel" onclick="this.classList.toggle('sel')">Estratégica</span>
+      <span class="tag sel" onclick="this.classList.toggle('sel')">Inovadora</span>
+      <span class="tag sel" onclick="this.classList.toggle('sel')">Tecnológica</span>
+      <span class="tag sel" onclick="this.classList.toggle('sel')">Integrada</span>
+      <span class="tag sel" onclick="this.classList.toggle('sel')">Sustentável</span>
+      <span class="tag sel" onclick="this.classList.toggle('sel')">Conectada ao ecossistema</span>
+      <span class="tag sel" onclick="this.classList.toggle('sel')">Preparada para os desafios do futuro</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-clock"></i> Agenda do dia</div>
+    <table style="width:100%;font-size:13px;border-collapse:collapse">
+      <tr style="border-bottom:1px solid #f3f4f6">
+        <td style="padding:10px 0;color:#9ca3af;width:80px;font-weight:600">30 min</td>
+        <td style="padding:10px 12px">Apresentação da visão de futuro e dos 5 eixos — Prof. Aldo</td>
+        <td style="padding:10px 0"><span class="badge badge-blue">Momento 1</span></td>
+      </tr>
+      <tr style="border-bottom:1px solid #f3f4f6">
+        <td style="padding:10px 0;color:#9ca3af;font-weight:600">1h30</td>
+        <td style="padding:10px 12px">Perguntas por eixo (30 min) + respostas e atualização dos eixos (1h)</td>
+        <td><span class="badge badge-purple">Momento 2</span></td>
+      </tr>
+      <tr>
+        <td style="padding:10px 0;color:#9ca3af;font-weight:600">2h</td>
+        <td style="padding:10px 12px">Matrizes Setor↔Eixo e Eixo→Fundação (1h) + apresentação e discussão (1h)</td>
+        <td><span class="badge badge-teal">Momento 3</span></td>
+      </tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-layout-grid"></i> Os 5 eixos da FUNPEC 5.0</div>
+    <div id="eixos-summary"></div>
+  </div>
+  <button class="btn-main" onclick="go(1)"><i class="ti ti-arrow-right"></i> Iniciar a oficina — Frame 1: Eixos</button>
+</section>
+
+<!-- ══ F1 · EIXOS ══ -->
+<section class="frame" id="f1" aria-label="Frame 1: Os 5 eixos">
+  <div class="frame-header">
+    <div class="frame-title"><i class="ti ti-layout-columns" style="color:#1F3A5F"></i> Os 5 eixos da FUNPEC 5.0 <span class="badge badge-blue">Momento 1 · 30 min</span></div>
+    <div class="frame-sub">Preencha ou ajuste durante a apresentação. Este quadro é atualizado ao longo do Momento 2.</div>
+  </div>
+  <div id="eixos-cards"></div>
+  <button class="btn-main" onclick="go(2)"><i class="ti ti-arrow-right"></i> Continuar para perguntas</button>
+</section>
+
+<!-- ══ F2 · PERGUNTAS ══ -->
+<section class="frame" id="f2" aria-label="Frame 2: Perguntas e respostas">
+  <div class="frame-header">
+    <div class="frame-title"><i class="ti ti-message-question" style="color:#5b21b6"></i> Perguntas e respostas por eixo <span class="badge badge-purple">Momento 2 · 1h30</span></div>
+    <div class="frame-sub">Escolha a cor do seu setor, escreva a pergunta no eixo correspondente e clique em +.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-palette"></i> Cor do seu setor</div>
+    <div class="color-legend" id="color-picker">
+      <div class="color-option active-color" data-color="c-yellow" onclick="pickColor(this)"><div class="color-dot" style="background:#f59e0b"></div>Setor A</div>
+      <div class="color-option" data-color="c-green" onclick="pickColor(this)"><div class="color-dot" style="background:#22c55e"></div>Setor B</div>
+      <div class="color-option" data-color="c-blue" onclick="pickColor(this)"><div class="color-dot" style="background:#3b82f6"></div>Setor C</div>
+      <div class="color-option" data-color="c-coral" onclick="pickColor(this)"><div class="color-dot" style="background:#f97316"></div>Setor D</div>
+      <div class="color-option" data-color="c-purple" onclick="pickColor(this)"><div class="color-dot" style="background:#a855f7"></div>Setor E</div>
+      <div class="color-option" data-color="c-teal" onclick="pickColor(this)"><div class="color-dot" style="background:#14b8a6"></div>Setor F</div>
+    </div>
+  </div>
+  <div id="perguntas-cols"></div>
+  <button class="btn-main" onclick="go(3)"><i class="ti ti-arrow-right"></i> Continuar para as matrizes</button>
+</section>
+
+<!-- ══ F3A · SETOR → EIXO ══ -->
+<section class="frame" id="f3a" aria-label="Frame 3A: Matriz Setor para Eixo">
+  <div class="frame-header">
+    <div class="frame-title"><i class="ti ti-table" style="color:#065f46"></i> Matriz Setor → Eixo <span class="badge badge-teal">Momento 3 · 1h</span></div>
+    <div class="frame-sub">Cada setor preenche sua seção: como contribui com o eixo e/ou como o eixo contribui com o setor. Exemplo concreto.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-pencil"></i> Edite os nomes dos setores antes de começar</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px" id="setor-names"></div>
+  </div>
+  <div id="matriz3a"></div>
+  <button class="btn-main" onclick="go(4)"><i class="ti ti-arrow-right"></i> Continuar para Eixo → Fundação</button>
+</section>
+
+<!-- ══ F3B · EIXO → FUNDAÇÃO ══ -->
+<section class="frame" id="f3b" aria-label="Frame 3B: Matriz Eixo para Fundação">
+  <div class="frame-header">
+    <div class="frame-title"><i class="ti ti-table" style="color:#065f46"></i> Matriz Eixo → Fundação <span class="badge badge-teal">Momento 3 · 1h</span></div>
+    <div class="frame-sub">Para cada eixo: como contribui com a Fundação como um todo, com exemplo concreto e efeito esperado.</div>
+  </div>
+  <div id="matriz3b"></div>
+  <button class="btn-main" onclick="go(5)"><i class="ti ti-arrow-right"></i> Ir para a síntese</button>
+</section>
+
+<!-- ══ F4 · SÍNTESE ══ -->
+<section class="frame" id="f4" aria-label="Frame 4: Síntese e alinhamento">
+  <div class="frame-header">
+    <div class="frame-title"><i class="ti ti-star" style="color:#92400e"></i> Síntese e alinhamento <span class="badge badge-amber">Momento 3 · 1h</span></div>
+    <div class="frame-sub">Cada setor apresenta seus destaques. Registre os consensos e encaminhamentos coletivos.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-list-check"></i> Principais consensos da plenária</div>
+    <textarea id="sintese-destaques" placeholder="Registre os pontos de convergência identificados pelo grupo..." style="min-height:130px"></textarea>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-arrow-right"></i> Próximos passos e encaminhamentos</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div><div class="label">Encaminhamento 1</div><input type="text" id="enc1" placeholder="Ação · Responsável · Prazo"></div>
+      <div><div class="label">Encaminhamento 2</div><input type="text" id="enc2" placeholder="Ação · Responsável · Prazo"></div>
+      <div><div class="label">Encaminhamento 3</div><input type="text" id="enc3" placeholder="Ação · Responsável · Prazo"></div>
+      <div><div class="label">Encaminhamento 4</div><input type="text" id="enc4" placeholder="Ação · Responsável · Prazo"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-mood-happy"></i> Temperatura do grupo</div>
+    <p style="font-size:12px;color:#6b7280;margin-bottom:12px">1 = confusos · 3 = parcialmente alinhados · 5 = totalmente alinhados</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="temp-btn" onclick="setTemp(1)">1</button>
+      <button class="temp-btn" onclick="setTemp(2)">2</button>
+      <button class="temp-btn" onclick="setTemp(3)">3</button>
+      <button class="temp-btn" onclick="setTemp(4)">4</button>
+      <button class="temp-btn" onclick="setTemp(5)">5</button>
+      <span id="temp-label" style="font-size:13px;color:#374151;font-weight:500"></span>
+    </div>
+  </div>
+  <button class="btn-main" onclick="exportar()"><i class="ti ti-download"></i> Exportar resumo completo da oficina (.txt)</button>
+  <button class="btn-secondary" onclick="go(6)"><i class="ti ti-parking"></i> Ver parking lot</button>
+</section>
+
+<!-- ══ PARKING LOT ══ -->
+<section class="frame" id="f5" aria-label="Parking lot: dúvidas abertas">
+  <div class="frame-header">
+    <div class="frame-title"><i class="ti ti-parking" style="color:#374151"></i> Parking lot <span class="badge badge-gray">dúvidas abertas</span></div>
+    <div class="frame-sub">Adicione qualquer dúvida ou questão em aberto a qualquer momento da oficina. Resolva depois.</div>
+  </div>
+  <div class="card">
+    <div class="add-row" style="margin-bottom:16px">
+      <input type="text" id="pl-input" placeholder="Descreva a dúvida ou questão em aberto...">
+      <button class="btn-add" onclick="addParking()"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+    <div id="parking-list"></div>
+  </div>
+  <div class="info-box">
+    <i class="ti ti-info-circle" style="font-size:18px;flex-shrink:0;margin-top:1px"></i>
+    <span>Este espaço pode ser acessado a qualquer momento durante a oficina — basta clicar em "Parking lot" no menu acima. Não interrompa o fluxo: anote aqui e resolva depois.</span>
+  </div>
+</section>
+
+</main>
+
+<script>
+const EIXOS=[
+  {num:1,cor:"#1F3A5F",nome:"TI Estratégica e Transformação Digital",
+   obj:"Transformar a tecnologia em ferramenta estratégica de gestão, inteligência e inovação institucional.",
+   porq:"A inovação exige velocidade, integração e inteligência; tecnologia e IA transformam os modelos institucionais.",
+   desc:"SEBITO, IA, automação de processos, integração de dados e indicadores, BI e modernização tecnológica. Resultado: mais eficiência, inteligência e escalabilidade."},
+  {num:2,cor:"#2E5A88",nome:"Estruturação da AGIR Mista",
+   obj:"Criar um modelo mais moderno, integrado e estratégico para a atuação em inovação.",
+   porq:"Aproximar FUNPEC e UFRN em governança compartilhada, ampliando oportunidades e o ecossistema de inovação.",
+   desc:"FUNPEC + UFRN → governança compartilhada, inovação aplicada, conexão com mercado, projetos estratégicos e integração academia-governo-empresas."},
+  {num:3,cor:"#185FA5",nome:"Unidade de Novos Negócios e Projetos",
+   obj:"Tornar a FUNPEC uma instituição com atuação ativa na geração de oportunidades e parcerias estratégicas.",
+   porq:"Captação de recursos exige atuação estratégica; ampliar receitas, sustentabilidade e protagonismo.",
+   desc:"Captação ativa, relacionamento institucional, prospecção e novos negócios. Conexões: FINEP, EMBRAPII, startups, IMD, empresas privadas da saúde."},
+  {num:4,cor:"#0F6E56",nome:"Estruturação como ICT",
+   obj:"Consolidar atuação voltada à inteligência estratégica, inovação tecnológica e impacto social.",
+   porq:"Instituições inovadoras assumem protagonismo regional; transformar conhecimento em soluções para a sociedade.",
+   desc:"Inteligência territorial, inovação tecnológica aplicada, inovação social, desenvolvimento regional, articulação institucional e dados estratégicos."},
+  {num:5,cor:"#533B8B",nome:"Governança, Controle e Compliance",
+   obj:"Fortalecer a segurança institucional, a transparência e a sustentabilidade.",
+   porq:"Maior credibilidade, segurança e capacidade de expansão institucional.",
+   desc:"Fortalecimento da governança, gestão de riscos, compliance, modernização de controles internos, transparência e melhoria contínua."}
+];
+
+let setores=["Setor A","Setor B","Setor C","Setor D","Setor E","Setor F"];
+let parkingItems=[
+  {txt:"Participação na oficina: por pessoa ou por setor?",enc:"",status:"Em aberto"},
+  {txt:"Por quanto tempo podemos contar com a presença do Prof. Aldo?",enc:"",status:"Em aberto"},
+  {txt:"Relação FUNPEC–UFRN: como descrever melhor? (Provável encaixe no Eixo 2 · AGIR Mista)",enc:"",status:"Em aberto"}
+];
+let pickedColor="c-yellow";
+let selectedTemp=0;
+
+function go(n){
+  document.querySelectorAll('.frame').forEach((f,i)=>f.classList.toggle('active',i===n));
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',i===n));
+  document.getElementById('prog').style.width=Math.round((n/6)*100)+'%';
+  document.getElementById('progress-label').textContent='Frame '+n+' de 6';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildEixoSummary(){
+  document.getElementById('eixos-summary').innerHTML=EIXOS.map(e=>
+    `<div class="eixo-pill" onclick="go(1)">
+      <div class="eixo-num" style="background:${e.cor}">${e.num}</div>
+      <span style="font-weight:500;color:#1F3A5F">${e.nome}</span>
+     </div>`).join('');
+}
+
+function buildEixosCards(){
+  document.getElementById('eixos-cards').innerHTML=EIXOS.map(e=>
+    `<div class="eixo-card" style="border-left-color:${e.cor}">
+      <div class="eixo-card-head">
+        <div class="eixo-num" style="background:${e.cor};width:32px;height:32px;font-size:14px">${e.num}</div>
+        <div class="eixo-card-name">${e.nome}</div>
+      </div>
+      <div class="grid3">
+        <div><div class="label">Objetivo</div><textarea id="e${e.num}-obj">${e.obj}</textarea></div>
+        <div><div class="label">Por quê este eixo? (contexto)</div><textarea id="e${e.num}-porq">${e.porq}</textarea></div>
+        <div><div class="label">Descrição e componentes</div><textarea id="e${e.num}-desc">${e.desc}</textarea></div>
+      </div>
+    </div>`).join('');
+}
+
+function buildPerguntasCols(){
+  document.getElementById('perguntas-cols').innerHTML=EIXOS.map(e=>
+    `<div class="card">
+      <div class="card-title">
+        <div class="eixo-num" style="background:${e.cor};width:22px;height:22px;font-size:11px">${e.num}</div>
+        ${e.nome}
+      </div>
+      <div class="post-it-area" id="pa-${e.num}"></div>
+      <div class="add-row">
+        <input type="text" id="pi-${e.num}" placeholder="Minha pergunta sobre este eixo..." onkeydown="if(event.key==='Enter')addPergunta(${e.num})">
+        <button class="btn-add" onclick="addPergunta(${e.num})"><i class="ti ti-plus"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+function addPergunta(n){
+  const inp=document.getElementById('pi-'+n);
+  const txt=inp.value.trim();
+  if(!txt)return;
+  const area=document.getElementById('pa-'+n);
+  const d=document.createElement('div');
+  d.className='post-it '+pickedColor;
+  d.innerHTML=`<span>${txt}</span><span class="post-it-del" onclick="this.parentElement.remove()" title="remover">×</span>`;
+  area.appendChild(d);
+  inp.value='';inp.focus();
+}
+
+function pickColor(el){
+  document.querySelectorAll('.color-option').forEach(d=>d.classList.remove('active-color'));
+  el.classList.add('active-color');
+  pickedColor=el.dataset.color;
+}
+
+function buildSetorNames(){
+  document.getElementById('setor-names').innerHTML=setores.map((s,i)=>
+    `<div style="display:flex;flex-direction:column;gap:4px">
+      <div class="label">Setor ${i+1}</div>
+      <input type="text" value="${s}" style="width:130px;font-size:13px" oninput="setores[${i}]=this.value||'Setor ${i+1}';buildMatriz3a()">
+    </div>`).join('');
+}
+
+function buildMatriz3a(){
+  let html='';
+  setores.forEach((s,si)=>{
+    html+=`<div class="eixo-card" style="border-left-color:#1D9E75;margin-bottom:16px">
+      <div class="setor-label"><i class="ti ti-building"></i> ${s}</div>
+      <div class="cols-5">
+        ${EIXOS.map(e=>`
+          <div>
+            <div class="eixo-col-head">E${e.num} · ${e.nome.split(' ').slice(0,2).join(' ')}</div>
+            <div class="matriz-cell"><textarea id="m3a-${si}-${e.num}" placeholder="Como contribui / como o eixo ajuda este setor..."></textarea></div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  });
+  document.getElementById('matriz3a').innerHTML=html;
+}
+
+function buildMatriz3b(){
+  document.getElementById('matriz3b').innerHTML=EIXOS.map(e=>
+    `<div class="eixo-card" style="border-left-color:${e.cor}">
+      <div class="eixo-card-head">
+        <div class="eixo-num" style="background:${e.cor};width:32px;height:32px;font-size:14px">${e.num}</div>
+        <div class="eixo-card-name">${e.nome}</div>
+      </div>
+      <div class="grid3">
+        <div><div class="label">Como contribui com a Fundação</div><textarea id="b${e.num}-contrib" placeholder="Descreva o valor gerado para a Fundação..."></textarea></div>
+        <div><div class="label">Exemplo concreto</div><textarea id="b${e.num}-ex" placeholder="Ex.: captação do edital X em 2025..."></textarea></div>
+        <div><div class="label">Indicador / efeito esperado</div><textarea id="b${e.num}-kpi" placeholder="Ex.: +20% na captação de projetos..."></textarea></div>
+      </div>
+    </div>`).join('');
+}
+
+function buildParking(){
+  document.getElementById('parking-list').innerHTML=parkingItems.length===0
+    ?'<p style="font-size:13px;color:#9ca3af;text-align:center;padding:20px">Nenhuma dúvida registrada ainda.</p>'
+    :parkingItems.map((it,i)=>`
+    <div class="parking-item">
+      <div class="parking-num">${i+1}</div>
+      <div>
+        <div style="font-size:13px;color:#1a1a2e;margin-bottom:6px;font-weight:500">${it.txt}</div>
+        <input type="text" placeholder="Encaminhamento / responsável..." value="${it.enc}" oninput="parkingItems[${i}].enc=this.value">
+      </div>
+      <select onchange="parkingItems[${i}].status=this.value;buildParking()">
+        <option ${it.status==='Em aberto'?'selected':''}>Em aberto</option>
+        <option ${it.status==='Em andamento'?'selected':''}>Em andamento</option>
+        <option ${it.status==='Resolvido'?'selected':''}>Resolvido</option>
+      </select>
+      <button onclick="removeParking(${i})" style="padding:6px 12px;font-size:12px;border:1px solid #fecaca;border-radius:8px;background:#fff;color:#ef4444;cursor:pointer"><i class="ti ti-trash"></i> Remover</button>
+    </div>`).join('');
+  document.getElementById('pl-count').textContent=parkingItems.length;
+}
+
+function addParking(){
+  const inp=document.getElementById('pl-input');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  parkingItems.push({txt,enc:'',status:'Em aberto'});
+  inp.value='';
+  buildParking();
+}
+
+function removeParking(i){
+  if(confirm('Remover esta dúvida?')){parkingItems.splice(i,1);buildParking();}
+}
+
+function setTemp(n){
+  selectedTemp=n;
+  const labels=['','Muito confusos','Ainda com dúvidas','Parcialmente alinhados','Bem alinhados','Totalmente alinhados!'];
+  document.getElementById('temp-label').textContent=labels[n];
+  document.querySelectorAll('.temp-btn').forEach((b,i)=>b.classList.toggle('sel',i+1<=n));
+}
+
+function exportar(){
+  let txt='OFICINA FUNPEC 5.0 — RESUMO COMPLETO\n'+'='.repeat(50)+'\n';
+  txt+=`Gerado em: ${new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}\n\n`;
+
+  txt+='OS 5 EIXOS (versão atualizada)\n'+'-'.repeat(40)+'\n';
+  EIXOS.forEach(e=>{
+    const obj=document.getElementById('e'+e.num+'-obj')?.value||'';
+    const porq=document.getElementById('e'+e.num+'-porq')?.value||'';
+    const desc=document.getElementById('e'+e.num+'-desc')?.value||'';
+    txt+=`\nE${e.num} · ${e.nome}\nObjetivo: ${obj}\nPor quê: ${porq}\nDescrição: ${desc}\n`;
+  });
+
+  txt+='\n\nMATRIZ EIXO → FUNDAÇÃO\n'+'-'.repeat(40)+'\n';
+  EIXOS.forEach(e=>{
+    const contrib=document.getElementById('b'+e.num+'-contrib')?.value||'';
+    const ex=document.getElementById('b'+e.num+'-ex')?.value||'';
+    const kpi=document.getElementById('b'+e.num+'-kpi')?.value||'';
+    txt+=`\nE${e.num} · ${e.nome}\nContribuição: ${contrib}\nExemplo: ${ex}\nIndicador: ${kpi}\n`;
+  });
+
+  txt+='\n\nPARKING LOT\n'+'-'.repeat(40)+'\n';
+  parkingItems.forEach((it,i)=>txt+=`\n${i+1}. ${it.txt}\nEncaminhamento: ${it.enc||'—'}\nStatus: ${it.status}\n`);
+
+  txt+='\n\nSÍNTESE DA PLENÁRIA\n'+'-'.repeat(40)+'\n';
+  txt+=(document.getElementById('sintese-destaques')?.value||'(não preenchido)')+'\n';
+
+  txt+='\nENCaminhamentos\n'+'-'.repeat(40)+'\n';
+  [1,2,3,4].forEach(i=>{const v=document.getElementById('enc'+i)?.value;if(v)txt+=`${i}. ${v}\n`;});
+
+  txt+=`\nTemperatura do grupo: ${selectedTemp||'—'}/5\n`;
+  txt+='\n'+'='.repeat(50)+'\nFUNPEC 5.0 — Da excelência em gestão à liderança em inovação e desenvolvimento.\n';
+
+  const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='FUNPEC_Oficina_Resumo_'+new Date().toISOString().slice(0,10)+'.txt';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+
+// inicializar
+buildEixoSummary();
+buildEixosCards();
+buildPerguntasCols();
+buildSetorNames();
+buildMatriz3a();
+buildMatriz3b();
+buildParking();
+
+// enter no parking lot
+document.getElementById('pl-input').addEventListener('keydown',e=>{if(e.key==='Enter')addParking();});
+</script>
+</body>
+</html>
