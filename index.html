@@ -3,587 +3,470 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FUNPEC 5.0 · Oficina de Alinhamento dos Eixos</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<title>Ministério de Louvor · Cidade Viva Natal — Escuta Ministerial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:#F5F6F8;color:#1a1a2e;min-height:100vh}
+  :root{
+    --ink:#16273d;
+    --ink-soft:#4c5c72;
+    --paper:#f5efe0;
+    --paper-raised:#fbf8ef;
+    --gold:#b98a2c;
+    --gold-deep:#8f6a1f;
+    --terracotta:#bd6038;
+    --sage:#3c6b4c;
+    --sage-deep:#2c4f38;
+    --line:#ddd0ac;
+    --line-soft:#e8ddc0;
+    --wine:#7a3b3b;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Lora',serif;}
+  a{color:inherit;}
+  img{max-width:100%;}
 
-/* ── TELA DE ENTRADA ── */
-#entrada{position:fixed;inset:0;background:#1F3A5F;display:flex;align-items:center;justify-content:center;z-index:1000;padding:24px}
-.entrada-card{background:#fff;border-radius:20px;padding:40px 36px;max-width:420px;width:100%;text-align:center}
-.entrada-logo{width:160px;margin:0 auto 20px;display:block}
-.entrada-card h2{font-size:20px;font-weight:700;color:#1F3A5F;margin-bottom:4px}
-.entrada-card p{font-size:13px;color:#6b7280;margin-bottom:24px;line-height:1.6}
-.entrada-card label{display:block;font-size:12px;font-weight:700;color:#374151;text-align:left;margin-bottom:5px}
-.entrada-card input{width:100%;font-size:14px;padding:11px 14px;border:1px solid #e5e7eb;border-radius:10px;background:#f9fafb;color:#1a1a2e;font-family:inherit;margin-bottom:12px;transition:border .15s}
-.entrada-card input:focus{outline:none;border-color:#E6650A;background:#fff}
-.entrada-card select{width:100%;font-size:14px;padding:11px 14px;border:1px solid #e5e7eb;border-radius:10px;background:#f9fafb;color:#1a1a2e;font-family:inherit;margin-bottom:24px;cursor:pointer}
-.btn-entrar{width:100%;padding:13px;font-size:14px;font-weight:700;border:none;border-radius:10px;background:#E6650A;color:#fff;cursor:pointer;transition:background .15s}
-.btn-entrar:hover{background:#c55208}
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    color:#e9e2cc;
+    border-bottom:3px solid var(--gold);
+  }
+  .topbar-inner{
+    max-width:1080px;margin:0 auto;padding:12px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    flex-wrap:wrap;
+  }
+  .brand{font-family:'Lora',serif;font-weight:600;font-size:1.02rem;letter-spacing:.2px;}
+  .brand span{color:var(--gold);}
+  .navlinks{display:flex;gap:22px;flex-wrap:wrap;font-size:.86rem;}
+  .navlinks a{text-decoration:none;color:#cfc6a8;border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .15s,color .15s;}
+  .navlinks a:hover{color:#fff;border-color:var(--gold);}
 
-/* ── HEADER ── */
-header{background:#1F3A5F;color:#fff;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.header-logo{height:36px}
-.header-right{display:flex;align-items:center;gap:12px}
-#user-badge{font-size:12px;background:rgba(255,255,255,.15);padding:4px 12px;border-radius:20px;display:flex;align-items:center;gap:6px}
-#user-badge span{font-weight:600}
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(185,138,44,.16), transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(60,107,76,.14), transparent 55%),
+      var(--ink);
+    color:#f2ecd8;
+    padding:64px 28px 46px;
+  }
+  .hero-inner{max-width:1080px;margin:0 auto;}
+  .eyebrow{color:var(--gold);font-size:.82rem;letter-spacing:.3px;margin:0 0 14px;font-weight:500;}
+  .hero h1{
+    font-size:clamp(2rem,4.4vw,3.05rem);
+    font-weight:600;line-height:1.12;margin:0 0 18px;max-width:15ch;
+  }
+  .hero p.lede{max-width:56ch;color:#cbc2a4;font-size:1.05rem;margin:0 0 34px;}
 
-/* ── NAV ── */
-.nav{display:flex;gap:4px;flex-wrap:wrap;padding:10px 24px 0;background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:57px;z-index:99}
-.nav-btn{padding:8px 14px;font-size:13px;font-weight:500;border:none;border-bottom:3px solid transparent;background:transparent;color:#6b7280;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:6px}
-.nav-btn:hover{color:#1F3A5F;background:#F5F6F8}
-.nav-btn.active{color:#E6650A;border-bottom-color:#E6650A;font-weight:700}
-.progress-bar{height:3px;background:#e5e7eb;position:sticky;top:101px;z-index:98}
-.progress-fill{height:100%;background:#E6650A;transition:width .35s ease}
+  .stat-strip{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid rgba(233,226,204,.22);}
+  .stat{
+    flex:1 1 190px;padding:20px 22px 4px 0;
+    border-right:1px solid rgba(233,226,204,.22);
+  }
+  .stat:last-child{border-right:none;}
+  .stat b{display:block;font-family:'Lora',serif;font-size:2.1rem;font-weight:600;color:#fff;}
+  .stat span{font-size:.82rem;color:#b9ae8e;}
 
-/* ── MAIN ── */
-main{max-width:1100px;margin:0 auto;padding:28px 24px 80px}
-.frame{display:none}
-.frame.active{display:block}
-.frame-header{margin-bottom:1.5rem}
-.frame-title{font-size:22px;font-weight:700;color:#1F3A5F;margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.frame-sub{font-size:14px;color:#6b7280;line-height:1.6}
-.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
-.badge-blue{background:#dbeafe;color:#1e40af}
-.badge-purple{background:#ede9fe;color:#5b21b6}
-.badge-teal{background:#d1fae5;color:#065f46}
-.badge-amber{background:#fef3c7;color:#92400e}
-.badge-gray{background:#f3f4f6;color:#374151}
-.badge-orange{background:#ffedd5;color:#9a3412}
+  /* ---------- layout ---------- */
+  main{max-width:1080px;margin:0 auto;padding:0 28px;}
+  section{padding:58px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;}
+  .sec-num{font-family:'Lora',serif;font-style:italic;color:var(--gold-deep);font-size:1.05rem;}
+  .sec-head h2{font-size:1.62rem;margin:0;font-weight:600;}
+  .sec-sub{color:var(--ink-soft);font-size:.96rem;max-width:62ch;margin:10px 0 32px;}
 
-/* ── CARDS ── */
-.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:14px}
-.card-title{font-size:12px;font-weight:700;color:#6b7280;margin-bottom:12px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.04em}
-textarea{width:100%;font-size:13px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;color:#1a1a2e;resize:vertical;font-family:inherit;min-height:80px;line-height:1.6;transition:border .15s}
-textarea:focus{outline:none;border-color:#E6650A;background:#fff}
-input[type=text]{width:100%;font-size:13px;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;color:#1a1a2e;font-family:inherit;transition:border .15s}
-input[type=text]:focus{outline:none;border-color:#E6650A;background:#fff}
-select{font-size:12px;padding:6px 10px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;color:#374151;cursor:pointer;font-family:inherit}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.label{font-size:12px;color:#6b7280;margin-bottom:5px;font-weight:600;letter-spacing:.02em}
+  /* ---------- bar rows ---------- */
+  .bars{display:flex;flex-direction:column;gap:14px;}
+  .bar-row{display:grid;grid-template-columns:200px 1fr 44px;align-items:center;gap:14px;}
+  .bar-label{font-size:.92rem;color:var(--ink);}
+  .bar-track{background:var(--line-soft);border-radius:3px;height:13px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:3px;}
+  .bar-count{font-family:'Lora',serif;font-weight:600;font-size:.96rem;text-align:right;}
+  .fill-gold{background:linear-gradient(90deg,var(--gold-deep),var(--gold));}
+  .fill-terra{background:linear-gradient(90deg,#9c4c2a,var(--terracotta));}
+  .fill-sage{background:linear-gradient(90deg,var(--sage-deep),var(--sage));}
 
-/* ── EIXOS ── */
-.eixo-num{width:28px;height:28px;border-radius:50%;background:#1F3A5F;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.eixo-pill{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;border:1px solid #e5e7eb;background:#f9fafb;margin-bottom:8px;font-size:13px;cursor:pointer;transition:background .12s}
-.eixo-pill:hover{background:#FFF4EE}
-.eixo-card{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #1F3A5F;border-radius:0 12px 12px 0;padding:18px 20px;margin-bottom:14px}
-.eixo-card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.eixo-card-name{font-size:14px;font-weight:700;color:#1F3A5F}
+  @media (max-width:640px){
+    .bar-row{grid-template-columns:128px 1fr 34px;font-size:.85rem;}
+  }
 
-/* ── POST-ITS ── */
-.tag{font-size:12px;padding:4px 12px;border-radius:20px;border:1px solid #d1d5db;color:#374151;background:#f9fafb;cursor:pointer;transition:all .12s;user-select:none;font-weight:500}
-.tag.sel{background:#E6650A;color:#fff;border-color:#E6650A}
-.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
-.post-it-area{min-height:90px;border:1.5px dashed #d1d5db;border-radius:8px;padding:8px;background:#fafafa}
-.post-it{border-radius:6px;padding:8px 10px;font-size:12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;word-break:break-word;line-height:1.5}
-.post-it.c-adm{background:#FFF9C4;color:#5a4000;border-left:3px solid #f59e0b}
-.post-it.c-proj{background:#DCFCE7;color:#14532d;border-left:3px solid #22c55e}
-.post-it.c-ctrl{background:#DBEAFE;color:#1e3a8a;border-left:3px solid #3b82f6}
-.post-it.c-inov{background:#FFE4D6;color:#7c2d12;border-left:3px solid #E6650A}
-.post-it.c-mat{background:#EDE9FE;color:#3b0764;border-left:3px solid #a855f7}
-.post-it-del{color:#9ca3af;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0}
-.post-it-del:hover{color:#ef4444}
-.add-row{display:flex;gap:8px;align-items:center;margin-top:8px}
-.add-row input{flex:1}
-.color-legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;padding:10px 14px;background:#f9fafb;border-radius:8px;border:1px solid #e5e7eb}
-.color-option{display:flex;align-items:center;gap:6px;cursor:pointer;padding:5px 10px;border-radius:6px;border:2px solid transparent;transition:all .12s;font-size:12px;font-weight:600;color:#374151}
-.color-option:hover{background:#fff}
-.color-option.active-color{border-color:#E6650A;background:#fff}
-.color-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+  /* ---------- two column ---------- */
+  .cols2{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;}
+  @media (max-width:820px){.cols2{grid-template-columns:1fr;}}
 
-/* ── MATRIZ ── */
-.setor-label{font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px;margin-bottom:6px}
-.eixo-col-head{font-size:11px;font-weight:700;text-align:center;padding:8px 6px;background:#FFF4EE;border-radius:8px;margin-bottom:6px;line-height:1.4;color:#9a3412;border:1px solid #fed7aa}
-.cols-5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.matriz-cell textarea{min-height:64px;font-size:12px}
+  /* ---------- quote cards ---------- */
+  .quotes{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+  .quote{
+    background:var(--paper-raised);border:1px solid var(--line);
+    border-left:3px solid var(--gold);
+    padding:14px 18px;border-radius:2px;
+    font-family:'Lora',serif;font-style:italic;color:#2c3b52;font-size:.97rem;
+  }
+  .quote.terra{border-left-color:var(--terracotta);}
+  .quote.sage{border-left-color:var(--sage);}
 
-/* ── BUTTONS ── */
-.btn-add{padding:8px 14px;font-size:12px;font-weight:600;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#374151;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;transition:all .12s}
-.btn-add:hover{background:#E6650A;color:#fff;border-color:#E6650A}
-.btn-main{width:100%;padding:13px;font-size:14px;font-weight:700;border:none;border-radius:10px;background:#E6650A;color:#fff;cursor:pointer;margin-top:20px;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-main:hover{background:#c55208}
-.btn-secondary{width:100%;margin-top:10px;padding:11px;font-size:13px;font-weight:500;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#374151;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s}
-.btn-secondary:hover{background:#f3f4f6}
-.temp-btn{width:48px;height:48px;font-size:20px;font-weight:700;border:2px solid #e5e7eb;border-radius:10px;background:#fff;color:#6b7280;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
-.temp-btn:hover{border-color:#E6650A;color:#E6650A}
-.temp-btn.sel{background:#E6650A;color:#fff;border-color:#E6650A}
-.info-box{background:#FFF4EE;border:1px solid #fed7aa;border-radius:10px;padding:14px 16px;font-size:13px;color:#9a3412;display:flex;gap:10px;align-items:flex-start;margin-top:16px}
-.parking-item{display:grid;grid-template-columns:32px 1fr 200px 110px 90px;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid #f3f4f6}
-.parking-num{width:28px;height:28px;border-radius:50%;background:#f3f4f6;color:#374151;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  /* ---------- donut ---------- */
+  .donut-wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+  .donut{
+    width:168px;height:168px;border-radius:50%;flex:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .donut-hole{
+    width:104px;height:104px;border-radius:50%;background:var(--paper);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .donut-hole b{font-family:'Lora',serif;font-size:1.5rem;}
+  .donut-hole span{font-size:.68rem;color:var(--ink-soft);text-align:center;}
+  .legend{display:flex;flex-direction:column;gap:9px;font-size:.9rem;}
+  .legend-item{display:flex;align-items:center;gap:9px;}
+  .swatch{width:11px;height:11px;border-radius:3px;flex:none;}
 
-@media(max-width:700px){
-  .grid3{grid-template-columns:1fr}
-  .cols-5{grid-template-columns:1fr 1fr}
-  .parking-item{grid-template-columns:28px 1fr}
-  main{padding:16px 12px 48px}
-  .nav{padding:8px 12px 0}
-  .nav-btn{font-size:12px;padding:6px 10px}
-  header{padding:10px 16px}
-}
+  /* ---------- necessity list ---------- */
+  .need-list{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:11px;}
+  .need-list li{
+    display:flex;justify-content:space-between;gap:14px;
+    padding:11px 0;border-bottom:1px dashed var(--line);
+    font-size:.94rem;
+  }
+  .need-list li b{font-family:'Lora',serif;color:var(--gold-deep);}
+
+  /* ---------- card grid (manual) ---------- */
+  .card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:8px;}
+  @media (max-width:700px){.card-grid{grid-template-columns:1fr;}}
+  .rule-card{
+    background:var(--paper-raised);border:1px solid var(--line);border-radius:3px;
+    overflow:hidden;
+  }
+  .rule-card h3{
+    margin:0;padding:13px 18px;font-size:1rem;font-weight:600;color:#fff;
+  }
+  .rule-card.c-terra h3{background:linear-gradient(90deg,#9c4c2a,var(--terracotta));}
+  .rule-card.c-sage h3{background:linear-gradient(90deg,var(--sage-deep),var(--sage));}
+  .rule-card ul{margin:0;padding:16px 20px 18px 34px;font-size:.9rem;color:#2c3b52;}
+  .rule-card li{margin-bottom:7px;}
+
+  /* ---------- values table ---------- */
+  table.values{width:100%;border-collapse:collapse;margin-top:26px;font-size:.9rem;}
+  table.values th{
+    text-align:left;font-family:'Lora',serif;font-weight:600;font-size:.85rem;
+    color:var(--gold-deep);padding:10px 14px;border-bottom:2px solid var(--gold);
+  }
+  table.values td{padding:14px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  table.values tr:last-child td{border-bottom:none;}
+  table.values td.value-name{font-family:'Lora',serif;font-weight:600;color:var(--ink);white-space:nowrap;}
+  table.values td.attn{color:var(--wine);}
+
+  /* ---------- feedback culture ---------- */
+  .fb-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;margin-top:28px;}
+  @media (max-width:820px){.fb-wrap{grid-template-columns:1fr;}}
+  .fb-bar{display:flex;height:26px;border-radius:4px;overflow:hidden;border:1px solid var(--line);}
+  .fb-seg{height:100%;}
+  .fb-legend{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:14px;font-size:.85rem;}
+  .fb-quotes{display:flex;flex-direction:column;gap:10px;max-height:none;}
+  .fb-quote{
+    font-size:.88rem;padding:10px 14px;border-radius:2px;
+    background:var(--paper-raised);border:1px solid var(--line);
+  }
+  .tag{
+    display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.2px;
+    padding:2px 8px;border-radius:10px;margin-right:8px;color:#fff;
+    vertical-align:middle;
+  }
+  .tag-pos{background:var(--sage);}
+  .tag-mid{background:var(--gold);}
+  .tag-dev{background:var(--terracotta);}
+  .tag-neu{background:#7c8aa0;}
+
+  /* ---------- action plan ---------- */
+  .plan{list-style:none;margin:28px 0 0;padding:0;counter-reset:plan;}
+  .plan li{
+    counter-increment:plan;position:relative;
+    padding:13px 0 13px 42px;border-bottom:1px solid var(--line);font-size:.95rem;
+  }
+  .plan li:last-child{border-bottom:none;}
+  .plan li::before{
+    content:counter(plan);
+    position:absolute;left:0;top:11px;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--ink);color:var(--gold);
+    font-family:'Lora',serif;font-weight:600;font-size:.82rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ---------- timeline note ---------- */
+  .timeline-note{
+    display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+    background:var(--paper-raised);border:1px solid var(--line);
+    border-radius:3px;padding:16px 20px;margin-top:22px;font-size:.88rem;color:var(--ink-soft);
+  }
+  .timeline-note b{color:var(--ink);}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;}
+
+  footer{
+    padding:34px 28px 50px;text-align:center;color:var(--ink-soft);font-size:.82rem;
+    max-width:1080px;margin:0 auto;
+  }
 </style>
 </head>
 <body>
 
-<!-- ══ TELA DE ENTRADA ══ -->
-<div id="entrada">
-  <div class="entrada-card">
-    <img src="https://funpec.br/wp-content/themes/funpec-site/frontend-portal/dist/img/header/logo.png"
-         alt="Logo FUNPEC" class="entrada-logo"
-         onerror="this.style.display='none';document.getElementById('logo-texto').style.display='block'">
-    <div id="logo-texto" style="display:none;font-size:28px;font-weight:900;color:#1F3A5F;margin-bottom:16px;letter-spacing:-1px">FUNPEC</div>
-    <h2>Oficina de Alinhamento dos Eixos</h2>
-    <p>FUNPEC 5.0 · Identifique-se para participar</p>
-    <label>Seu nome</label>
-    <input type="text" id="nome-input" placeholder="Digite seu nome completo...">
-    <label>Seu setor</label>
-    <select id="setor-input">
-      <option value="">Selecione seu setor...</option>
-      <option value="Administração">Administração</option>
-      <option value="Projetos">Projetos</option>
-      <option value="Controle Interno">Controle Interno</option>
-      <option value="Inovação">Inovação</option>
-      <option value="Materiais e Compras">Materiais e Compras</option>
-    </select>
-    <button class="btn-entrar" onclick="entrar()">Entrar na oficina →</button>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Ministério de Louvor <span>-</span> Cidade Viva Natal</div>
+    <nav class="navlinks">
+      <a href="#fortes">Pontos fortes</a>
+      <a href="#melhorar">A melhorar</a>
+      <a href="#necessidades">Necessidades</a>
+      <a href="#rodada2">Perfil e cultura</a>
+      <a href="#valores">Valores</a>
+      <a href="#manual">Manual</a>
+    </nav>
   </div>
 </div>
 
-<!-- ══ HEADER ══ -->
-<header>
-  <img src="https://funpec.br/wp-content/themes/funpec-site/frontend-portal/dist/img/header/logo.png"
-       alt="Logo FUNPEC" class="header-logo"
-       onerror="this.style.display='none';document.getElementById('header-texto').style.display='block'">
-  <div id="header-texto" style="display:none;font-size:18px;font-weight:900;color:#fff;letter-spacing:-0.5px">FUNPEC</div>
-  <div class="header-right">
-    <div id="user-badge" style="display:none">
-      <i class="ti ti-user-circle" aria-hidden="true"></i>
-      <span id="user-nome">—</span> · <span id="user-setor">—</span>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Escuta ministerial · Formulário "mais excelência para o nosso louvor" · ago/2026</p>
+    <h1>O que a equipe de louvor tem a dizer</h1>
+    <p class="lede">As 13 respostas recebidas no formulário de escuta do Ministério de Louvor da Cidade Viva Natal, entre 04 e 16 de agosto de 2026, categorizadas a partir da leitura das respostas abertas.</p>
+    <div class="stat-strip">
+      <div class="stat"><b>13</b><span>respostas recebidas</span></div>
+      <div class="stat"><b>85%</b><span>afirmam estar no lugar que Deus deseja</span></div>
+      <div class="stat"><b>7</b><span>menções a "momentos de comunhão" — necessidade mais citada</span></div>
+      <div class="stat"><b>92%</b><span>servem no ministério há mais de 1 ano</span></div>
     </div>
   </div>
 </header>
 
-<nav class="nav" role="navigation" aria-label="Frames da oficina">
-  <button class="nav-btn active" onclick="go(0)"><i class="ti ti-home" aria-hidden="true"></i> Capa</button>
-  <button class="nav-btn" onclick="go(1)"><i class="ti ti-layout-columns" aria-hidden="true"></i> F1 · Eixos <span class="badge badge-blue" style="margin-left:4px">30 min</span></button>
-  <button class="nav-btn" onclick="go(2)"><i class="ti ti-message-question" aria-hidden="true"></i> F2 · Perguntas <span class="badge badge-purple" style="margin-left:4px">1h30</span></button>
-  <button class="nav-btn" onclick="go(3)"><i class="ti ti-table" aria-hidden="true"></i> F3A · Setor→Eixo <span class="badge badge-teal" style="margin-left:4px">2h</span></button>
-  <button class="nav-btn" onclick="go(4)"><i class="ti ti-table" aria-hidden="true"></i> F3B · Eixo→Fundação <span class="badge badge-teal" style="margin-left:4px">2h</span></button>
-  <button class="nav-btn" onclick="go(5)"><i class="ti ti-star" aria-hidden="true"></i> F4 · Síntese <span class="badge badge-amber" style="margin-left:4px">1h</span></button>
-  <button class="nav-btn" onclick="go(6)"><i class="ti ti-parking" aria-hidden="true"></i> Parking lot <span class="badge badge-gray" style="margin-left:4px" id="pl-count">3</span></button>
-</nav>
-<div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
-
 <main>
 
-<!-- ══ F0 · CAPA ══ -->
-<section class="frame active" id="f0">
-  <div class="frame-header">
-    <div class="frame-title">
-      <img src="https://funpec.br/wp-content/themes/funpec-site/frontend-portal/dist/img/header/logo.png"
-           alt="FUNPEC" style="height:36px"
-           onerror="this.style.display='none'">
-      FUNPEC 5.0 — Oficina de Alinhamento
+  <!-- 1. PONTOS FORTES -->
+  <section id="fortes">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Pontos fortes do ministério</h2></div>
+    <p class="sec-sub">"Quais aspectos você considera os principais pontos fortes do nosso Ministério de Louvor?" — categorização própria a partir da leitura das 13 respostas abertas (uma resposta pode citar mais de uma categoria).</p>
+
+    <div class="bars">
+      <div class="bar-row"><span class="bar-label">Qualidade musical</span><div class="bar-track"><div class="bar-fill fill-gold" style="width:100%"></div></div><span class="bar-count">10</span></div>
+      <div class="bar-row"><span class="bar-label">União / Entrosamento</span><div class="bar-track"><div class="bar-fill fill-gold" style="width:50%"></div></div><span class="bar-count">5</span></div>
+      <div class="bar-row"><span class="bar-label">Comprometimento</span><div class="bar-track"><div class="bar-fill fill-gold" style="width:20%"></div></div><span class="bar-count">2</span></div>
+      <div class="bar-row"><span class="bar-label">Espiritualidade</span><div class="bar-track"><div class="bar-fill fill-gold" style="width:10%"></div></div><span class="bar-count">1</span></div>
+      <div class="bar-row"><span class="bar-label">Estrutura / Equipamentos</span><div class="bar-track"><div class="bar-fill fill-gold" style="width:10%"></div></div><span class="bar-count">1</span></div>
+      <div class="bar-row"><span class="bar-label">Organização</span><div class="bar-track"><div class="bar-fill fill-gold" style="width:10%"></div></div><span class="bar-count">1</span></div>
     </div>
-    <div class="frame-sub">Eixos de Inovação · 20–25 diretores e coordenadores</div>
-  </div>
-  <div class="card">
-    <div class="card-title"><i class="ti ti-target" aria-hidden="true"></i> Visão de futuro — Uma FUNPEC:</div>
-    <div class="tag-row">
-      <span class="tag sel" onclick="this.classList.toggle('sel')">Estratégica</span>
-      <span class="tag sel" onclick="this.classList.toggle('sel')">Inovadora</span>
-      <span class="tag sel" onclick="this.classList.toggle('sel')">Tecnológica</span>
-      <span class="tag sel" onclick="this.classList.toggle('sel')">Integrada</span>
-      <span class="tag sel" onclick="this.classList.toggle('sel')">Sustentável</span>
-      <span class="tag sel" onclick="this.classList.toggle('sel')">Conectada ao ecossistema</span>
-      <span class="tag sel" onclick="this.classList.toggle('sel')">Preparada para os desafios do futuro</span>
+
+    <div class="quotes">
+      <div class="quote">“Qualidade musical, relacionamento interpessoais, visão no reino.”</div>
+      <div class="quote">“Ministério munido de uma ótima estrutura de som, a equipe investe em equipamentos de qualidade.”</div>
+      <div class="quote">“Existem pessoas que possuem grande conhecimento musical técnico que contribuem muito para a qualidade da equipe, e normalmente estão bem dispostas a ensinar e ajudar.”</div>
     </div>
-  </div>
-  <div class="card">
-    <div class="card-title"><i class="ti ti-clock" aria-hidden="true"></i> Agenda do dia</div>
-    <table style="width:100%;font-size:13px;border-collapse:collapse">
-      <tr style="border-bottom:1px solid #f3f4f6">
-        <td style="padding:10px 0;color:#9ca3af;width:80px;font-weight:700">30 min</td>
-        <td style="padding:10px 12px">Apresentação da visão de futuro e dos 5 eixos — Prof. Aldo</td>
-        <td><span class="badge badge-blue">Momento 1</span></td>
-      </tr>
-      <tr style="border-bottom:1px solid #f3f4f6">
-        <td style="padding:10px 0;color:#9ca3af;font-weight:700">1h30</td>
-        <td style="padding:10px 12px">Perguntas por eixo (30 min) + respostas e atualização dos eixos (1h)</td>
-        <td><span class="badge badge-purple">Momento 2</span></td>
-      </tr>
-      <tr>
-        <td style="padding:10px 0;color:#9ca3af;font-weight:700">2h</td>
-        <td style="padding:10px 12px">Matrizes Setor↔Eixo e Eixo→Fundação (1h) + apresentação e discussão (1h)</td>
-        <td><span class="badge badge-teal">Momento 3</span></td>
-      </tr>
+  </section>
+
+  <!-- 2. A MELHORAR -->
+  <section id="melhorar">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Pontos a melhorar</h2></div>
+    <p class="sec-sub">"Em sua opinião, quais são os pontos que podemos melhorar?" — categorização própria a partir da leitura das 13 respostas abertas (uma resposta pode citar mais de uma categoria).</p>
+
+    <div class="bars">
+      <div class="bar-row"><span class="bar-label">Pontualidade</span><div class="bar-track"><div class="bar-fill fill-terra" style="width:100%"></div></div><span class="bar-count">5</span></div>
+      <div class="bar-row"><span class="bar-label">Comunicação interna</span><div class="bar-track"><div class="bar-fill fill-terra" style="width:100%"></div></div><span class="bar-count">5</span></div>
+      <div class="bar-row"><span class="bar-label">Ensaios</span><div class="bar-track"><div class="bar-fill fill-terra" style="width:80%"></div></div><span class="bar-count">4</span></div>
+      <div class="bar-row"><span class="bar-label">Organização</span><div class="bar-track"><div class="bar-fill fill-terra" style="width:80%"></div></div><span class="bar-count">4</span></div>
+      <div class="bar-row"><span class="bar-label">Repertório</span><div class="bar-track"><div class="bar-fill fill-terra" style="width:60%"></div></div><span class="bar-count">3</span></div>
+      <div class="bar-row"><span class="bar-label">Outros (espiritualidade, momentos extras, liderança, união, qualidade vocal)</span><div class="bar-track"><div class="bar-fill fill-terra" style="width:100%"></div></div><span class="bar-count">5</span></div>
+    </div>
+
+    <div class="quotes">
+      <div class="quote terra">“Organização de repertórios — a forma como é montado e disponibilizado — tendo como foco o ensino à igreja através da palavra cantada, e a estruturação dos ensaios e passagens de som.”</div>
+      <div class="quote terra">“Comunicação em relação às orientações ao ministério, organização das músicas a serem inseridas no repertório, inserção de playlists e cifras com antecedência no planning.”</div>
+    </div>
+  </section>
+
+  <!-- 3. NECESSIDADES + LUGAR CERTO -->
+  <section id="necessidades">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Necessidades e permanência no chamado</h2></div>
+    <p class="sec-sub">O que ainda não está sendo atendido, e se a equipe sente confirmação de estar no lugar que Deus deseja.</p>
+
+    <div class="cols2">
+      <div>
+        <h3 class="serif" style="font-size:1.05rem;margin:0 0 4px;">Necessidades ainda não atendidas</h3>
+        <ul class="need-list">
+          <li><span>Momentos de comunhão / convívio</span><b>7</b></li>
+          <li><span>Treinamentos</span><b>3</b></li>
+          <li><span>Não há necessidade — está tudo certo</span><b>2</b></li>
+          <li><span>Suporte espiritual / feedback</span><b>2</b></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="serif" style="font-size:1.05rem;margin:0 0 4px;">Você sente que está no lugar que Deus deseja?</h3>
+        <div class="donut-wrap">
+          <div class="donut" style="background:conic-gradient(var(--sage) 0% 84.6%, var(--terracotta) 84.6% 92.3%, var(--gold) 92.3% 100%);">
+            <div class="donut-hole"><b>85%</b><span>confirmação</span></div>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="swatch" style="background:var(--sage);"></span>Sim / Confirmação — 11</div>
+            <div class="legend-item"><span class="swatch" style="background:var(--terracotta);"></span>Dúvidas / Desânimo — 1</div>
+            <div class="legend-item"><span class="swatch" style="background:var(--gold);"></span>Busca por acompanhamento — 1</div>
+          </div>
+        </div>
+        <div class="quote sage" style="margin-top:20px;">“Sim, estou no lugar que Deus gostaria que estivesse, às vezes sinto a comunhão entre membros do ministério pouco rasa, pouco fortalecida — gostaria de verdade de ter amigos dentro do ministério de forma mais próxima, como irmãos.”</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PERFIL E FEEDBACK -->
+  <section id="rodada2">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Perfil da equipe e cultura de feedback</h2></div>
+    <p class="sec-sub">Duas perguntas específicas deste formulário: há quanto tempo cada pessoa serve no ministério, e como avalia a cultura de feedback hoje.</p>
+
+    <div class="cols2" style="margin-top:10px;">
+      <div>
+        <h3 class="serif" style="font-size:1.05rem;margin:0 0 4px;">Tempo de serviço no ministério</h3>
+        <div class="bars" style="margin-top:22px;">
+          <div class="bar-row"><span class="bar-label">Mais de 2 anos</span><div class="bar-track"><div class="bar-fill fill-sage" style="width:100%"></div></div><span class="bar-count">7</span></div>
+          <div class="bar-row"><span class="bar-label">Entre 1 e 2 anos</span><div class="bar-track"><div class="bar-fill fill-sage" style="width:71%"></div></div><span class="bar-count">5</span></div>
+          <div class="bar-row"><span class="bar-label">Menos de 1 ano</span><div class="bar-track"><div class="bar-fill fill-sage" style="width:14%"></div></div><span class="bar-count">1</span></div>
+        </div>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin-top:16px;">A maioria de quem respondeu já serve há mais de um ano — uma equipe majoritariamente experiente.</p>
+      </div>
+
+      <div>
+        <h3 class="serif" style="font-size:1.05rem;margin:0 0 4px;">Cultura de feedback — como a equipe avalia</h3>
+        <div class="fb-bar" style="margin-top:22px;">
+          <div class="fb-seg" style="width:15.4%;background:var(--sage);"></div>
+          <div class="fb-seg" style="width:23.1%;background:var(--gold);"></div>
+          <div class="fb-seg" style="width:46.1%;background:var(--terracotta);"></div>
+          <div class="fb-seg" style="width:15.4%;background:#7c8aa0;"></div>
+        </div>
+        <div class="fb-legend">
+          <div class="legend-item"><span class="swatch" style="background:var(--sage);"></span>Positiva — 2</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--gold);"></span>Em desenvolvimento — 3</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--terracotta);"></span>Precisa evoluir — 6</div>
+          <div class="legend-item"><span class="swatch" style="background:#7c8aa0;"></span>Neutra / sem opinião — 2</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fb-wrap">
+      <div></div>
+      <div class="fb-quotes">
+        <div class="fb-quote"><span class="tag tag-pos">Positiva</span>“Muito positiva em muitos aspectos.”</div>
+        <div class="fb-quote"><span class="tag tag-mid">Em desenvolvimento</span>“A ideia é ótima, porém deve ser avaliado a metodologia e formato.”</div>
+        <div class="fb-quote"><span class="tag tag-mid">Em desenvolvimento</span>“Já existe uma ideia considerada boa e estruturada, porém é inconstante na aplicação.”</div>
+        <div class="fb-quote"><span class="tag tag-dev">Precisa evoluir</span>“Era mais presente o feedback e reduziu após a saída de Carla.”</div>
+        <div class="fb-quote"><span class="tag tag-dev">Precisa evoluir</span>“Essa cultura foi 'perdida'. Feedbacks servem para ajudar no crescimento, mas precisam ser passados progressivamente, e não como todo um conjunto.”</div>
+        <div class="fb-quote"><span class="tag tag-dev">Precisa evoluir</span>“Não existe.” / “Não está tendo.” / “Precisa melhorar.”</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 5. VALORES -->
+  <section id="valores">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Relação dos resultados com os valores da CVM</h2></div>
+    <p class="sec-sub">Material de referência da Reunião de Alinhamento Ministerial (06.04.2025) — cruzamento entre os valores institucionais e a leitura dos resultados, reproduzido aqui para consulta.</p>
+
+    <table class="values">
+      <thead><tr><th>Valor da CVM</th><th>Concordância nas respostas</th><th>Pontos de atenção</th></tr></thead>
+      <tbody>
+        <tr><td class="value-name">Foco nas Escrituras</td><td>Espiritualidade mencionada como força</td><td class="attn">Pouco destaque geral</td></tr>
+        <tr><td class="value-name">Excelência</td><td>Qualidade musical e comprometimento valorizados</td><td class="attn">Pontualidade, ensaios e organização precisam evoluir</td></tr>
+        <tr><td class="value-name">Santificação em Comunhão</td><td>Desejo por mais consagração e comunhão</td><td class="attn">Comunhão e suporte espiritual ainda com lacunas</td></tr>
+        <tr><td class="value-name">Unidade e Responsabilidade</td><td>União e dedicação reconhecidas</td><td class="attn">Comunicação e responsabilidade prática são desafios</td></tr>
+        <tr><td class="value-name">Paz</td><td>Ambiente majoritariamente positivo e acolhedor</td><td class="attn">Frustração pontual e pedidos por mais respeito e encorajamento</td></tr>
+      </tbody>
     </table>
-  </div>
-  <div class="card">
-    <div class="card-title"><i class="ti ti-layout-grid" aria-hidden="true"></i> Os 5 eixos da FUNPEC 5.0</div>
-    <div id="eixos-summary"></div>
-  </div>
-  <button class="btn-main" onclick="go(1)"><i class="ti ti-arrow-right" aria-hidden="true"></i> Iniciar — Frame 1: Eixos</button>
-</section>
+  </section>
 
-<!-- ══ F1 · EIXOS ══ -->
-<section class="frame" id="f1">
-  <div class="frame-header">
-    <div class="frame-title"><i class="ti ti-layout-columns" style="color:#E6650A" aria-hidden="true"></i> Os 5 eixos da FUNPEC 5.0 <span class="badge badge-blue">Momento 1 · 30 min</span></div>
-    <div class="frame-sub">Preencha ou ajuste durante a apresentação do Prof. Aldo. Este quadro é atualizado ao longo do Momento 2.</div>
-  </div>
-  <div id="eixos-cards"></div>
-  <button class="btn-main" onclick="go(2)"><i class="ti ti-arrow-right" aria-hidden="true"></i> Continuar para perguntas</button>
-</section>
+  <!-- 6. MANUAL SÍNTESE -->
+  <section id="manual">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Manual CVM — síntese de orientações</h2></div>
+    <p class="sec-sub">Material de referência apresentado na reunião — regras gerais do ministério, para consulta rápida da equipe.</p>
 
-<!-- ══ F2 · PERGUNTAS ══ -->
-<section class="frame" id="f2">
-  <div class="frame-header">
-    <div class="frame-title"><i class="ti ti-message-question" style="color:#5b21b6" aria-hidden="true"></i> Perguntas e respostas por eixo <span class="badge badge-purple">Momento 2 · 1h30</span></div>
-    <div class="frame-sub">Escolha seu setor abaixo, escreva sua pergunta no eixo correspondente e clique em +. Pressione Enter para adicionar rapidamente.</div>
-  </div>
-  <div class="card">
-    <div class="card-title"><i class="ti ti-palette" aria-hidden="true"></i> Identificação por setor</div>
-    <div class="color-legend" id="color-picker">
-      <div class="color-option" data-color="c-adm" onclick="pickColor(this)"><div class="color-dot" style="background:#f59e0b"></div>Administração</div>
-      <div class="color-option" data-color="c-proj" onclick="pickColor(this)"><div class="color-dot" style="background:#22c55e"></div>Projetos</div>
-      <div class="color-option" data-color="c-ctrl" onclick="pickColor(this)"><div class="color-dot" style="background:#3b82f6"></div>Controle Interno</div>
-      <div class="color-option" data-color="c-inov" onclick="pickColor(this)"><div class="color-dot" style="background:#E6650A"></div>Inovação</div>
-      <div class="color-option" data-color="c-mat" onclick="pickColor(this)"><div class="color-dot" style="background:#a855f7"></div>Materiais e Compras</div>
+    <div class="card-grid">
+      <div class="rule-card c-terra">
+        <h3>Ensaios</h3>
+        <ul>
+          <li>Frequentes, pontuais e com preparo prévio</li>
+          <li>Devem incluir comunhão, oração e leitura bíblica</li>
+          <li>Faltas justificáveis apenas por saúde, trabalho ou família</li>
+        </ul>
+      </div>
+      <div class="rule-card c-sage">
+        <h3>Preparo técnico</h3>
+        <ul>
+          <li>Estudo detalhado das músicas</li>
+          <li>Repertório divulgado com 2 semanas de antecedência</li>
+          <li>Feedback constante e cultura de desenvolvimento</li>
+        </ul>
+      </div>
+      <div class="rule-card c-terra">
+        <h3>Serviços</h3>
+        <ul>
+          <li>Chegar com 2h de antecedência dos cultos (quando houver ensaio antes)</li>
+          <li>Preparação com músicas estudadas e equipamentos em ordem</li>
+          <li>Escalas mensais obrigatórias (pelo menos uma por mês)</li>
+        </ul>
+      </div>
+      <div class="rule-card c-sage">
+        <h3>Vida espiritual</h3>
+        <ul>
+          <li>Leitura bíblica, oração e santidade</li>
+          <li>Testemunho pessoal e nas redes sociais</li>
+          <li>Vestimenta modesta e profissional</li>
+        </ul>
+      </div>
+      <div class="rule-card c-terra">
+        <h3>Participação na igreja</h3>
+        <ul>
+          <li>Participação em cultos, conexões e eventos da igreja</li>
+          <li>Participar das reuniões do ministério</li>
+        </ul>
+      </div>
+      <div class="rule-card c-sage">
+        <h3>Repertório</h3>
+        <ul>
+          <li>Definido pelo Time de Repertório</li>
+          <li>Deve refletir a teologia e a mensagem do culto</li>
+          <li>Introdução gradual de novas músicas</li>
+        </ul>
+      </div>
+      <div class="rule-card c-terra">
+        <h3>Audições</h3>
+        <ul>
+          <li>Processo via WhatsApp e formulário</li>
+          <li>Ensaio ao vivo + ministração teste</li>
+          <li>Aprovação com base em critérios técnicos e espirituais</li>
+        </ul>
+      </div>
+      <div class="rule-card c-sage">
+        <h3>Membresia</h3>
+        <ul>
+          <li>Exige batismo, curso de membresia e disciplinas bíblicas</li>
+          <li>Necessário 1 ano de envolvimento na igreja</li>
+        </ul>
+      </div>
     </div>
-  </div>
-  <div id="perguntas-cols"></div>
-  <button class="btn-main" onclick="go(3)"><i class="ti ti-arrow-right" aria-hidden="true"></i> Continuar para as matrizes</button>
-</section>
-
-<!-- ══ F3A · SETOR → EIXO ══ -->
-<section class="frame" id="f3a">
-  <div class="frame-header">
-    <div class="frame-title"><i class="ti ti-table" style="color:#065f46" aria-hidden="true"></i> Matriz Setor → Eixo <span class="badge badge-teal">Momento 3 · 1h</span></div>
-    <div class="frame-sub">Cada setor preenche sua seção: como contribui com o eixo e como o eixo contribui com o setor. Use exemplos concretos.</div>
-  </div>
-  <div id="matriz3a"></div>
-  <button class="btn-main" onclick="go(4)"><i class="ti ti-arrow-right" aria-hidden="true"></i> Continuar para Eixo → Fundação</button>
-</section>
-
-<!-- ══ F3B · EIXO → FUNDAÇÃO ══ -->
-<section class="frame" id="f3b">
-  <div class="frame-header">
-    <div class="frame-title"><i class="ti ti-table" style="color:#065f46" aria-hidden="true"></i> Matriz Eixo → Fundação <span class="badge badge-teal">Momento 3 · 1h</span></div>
-    <div class="frame-sub">Para cada eixo: como contribui com a Fundação como um todo, com exemplo concreto e efeito esperado.</div>
-  </div>
-  <div id="matriz3b"></div>
-  <button class="btn-main" onclick="go(5)"><i class="ti ti-arrow-right" aria-hidden="true"></i> Ir para a síntese</button>
-</section>
-
-<!-- ══ F4 · SÍNTESE ══ -->
-<section class="frame" id="f4">
-  <div class="frame-header">
-    <div class="frame-title"><i class="ti ti-star" style="color:#92400e" aria-hidden="true"></i> Síntese e alinhamento <span class="badge badge-amber">Momento 3 · 1h</span></div>
-    <div class="frame-sub">Cada setor apresenta seus destaques. Registre os consensos e encaminhamentos coletivos.</div>
-  </div>
-  <div class="card">
-    <div class="card-title"><i class="ti ti-list-check" aria-hidden="true"></i> Principais consensos da plenária</div>
-    <textarea id="sintese-destaques" placeholder="Registre os pontos de convergência identificados pelo grupo..." style="min-height:130px"></textarea>
-  </div>
-  <div class="card">
-    <div class="card-title"><i class="ti ti-arrow-right" aria-hidden="true"></i> Próximos passos e encaminhamentos</div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <div><div class="label">Encaminhamento 1</div><input type="text" id="enc1" placeholder="Ação · Responsável · Prazo"></div>
-      <div><div class="label">Encaminhamento 2</div><input type="text" id="enc2" placeholder="Ação · Responsável · Prazo"></div>
-      <div><div class="label">Encaminhamento 3</div><input type="text" id="enc3" placeholder="Ação · Responsável · Prazo"></div>
-      <div><div class="label">Encaminhamento 4</div><input type="text" id="enc4" placeholder="Ação · Responsável · Prazo"></div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-title"><i class="ti ti-mood-happy" aria-hidden="true"></i> Temperatura do grupo</div>
-    <p style="font-size:12px;color:#6b7280;margin-bottom:12px">1 = confusos · 3 = parcialmente alinhados · 5 = totalmente alinhados</p>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <button class="temp-btn" onclick="setTemp(1)">1</button>
-      <button class="temp-btn" onclick="setTemp(2)">2</button>
-      <button class="temp-btn" onclick="setTemp(3)">3</button>
-      <button class="temp-btn" onclick="setTemp(4)">4</button>
-      <button class="temp-btn" onclick="setTemp(5)">5</button>
-      <span id="temp-label" style="font-size:13px;color:#374151;font-weight:600"></span>
-    </div>
-  </div>
-  <button class="btn-main" onclick="exportar()"><i class="ti ti-download" aria-hidden="true"></i> Exportar resumo completo da oficina (.txt)</button>
-  <button class="btn-secondary" onclick="go(6)"><i class="ti ti-parking" aria-hidden="true"></i> Ver parking lot</button>
-</section>
-
-<!-- ══ PARKING LOT ══ -->
-<section class="frame" id="f5">
-  <div class="frame-header">
-    <div class="frame-title"><i class="ti ti-parking" style="color:#374151" aria-hidden="true"></i> Parking lot <span class="badge badge-gray">dúvidas abertas</span></div>
-    <div class="frame-sub">Adicione qualquer dúvida ou questão em aberto a qualquer momento. Resolva depois sem interromper o fluxo.</div>
-  </div>
-  <div class="card">
-    <div class="add-row" style="margin-bottom:16px">
-      <input type="text" id="pl-input" placeholder="Descreva a dúvida ou questão em aberto...">
-      <button class="btn-add" onclick="addParking()"><i class="ti ti-plus" aria-hidden="true"></i> Adicionar</button>
-    </div>
-    <div id="parking-list"></div>
-  </div>
-  <div class="info-box">
-    <i class="ti ti-info-circle" style="font-size:18px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i>
-    <span>Acessível a qualquer momento pelo menu acima. Não interrompa o fluxo da oficina — anote aqui e resolva depois.</span>
-  </div>
-</section>
+  </section>
 
 </main>
 
-<script>
-const EIXOS=[
-  {num:1,cor:"#1F3A5F",nome:"TI Estratégica e Transformação Digital",
-   obj:"Transformar a tecnologia em ferramenta estratégica de gestão, inteligência e inovação institucional.",
-   porq:"A inovação exige velocidade, integração e inteligência; tecnologia e IA transformam os modelos institucionais.",
-   desc:"SEBITO, IA, automação de processos, integração de dados e indicadores, BI e modernização tecnológica. Resultado: mais eficiência, inteligência e escalabilidade."},
-  {num:2,cor:"#2E5A88",nome:"Estruturação da AGIR Mista",
-   obj:"Criar um modelo mais moderno, integrado e estratégico para a atuação em inovação.",
-   porq:"Aproximar FUNPEC e UFRN em governança compartilhada, ampliando oportunidades e o ecossistema de inovação.",
-   desc:"FUNPEC + UFRN → governança compartilhada, inovação aplicada, conexão com mercado, projetos estratégicos e integração academia-governo-empresas."},
-  {num:3,cor:"#185FA5",nome:"Unidade de Novos Negócios e Projetos",
-   obj:"Tornar a FUNPEC uma instituição com atuação ativa na geração de oportunidades e parcerias estratégicas.",
-   porq:"Captação de recursos exige atuação estratégica; ampliar receitas, sustentabilidade e protagonismo.",
-   desc:"Captação ativa, relacionamento institucional, prospecção e novos negócios. Conexões: FINEP, EMBRAPII, startups, IMD, empresas privadas da saúde."},
-  {num:4,cor:"#0F6E56",nome:"Estruturação como ICT",
-   obj:"Consolidar atuação voltada à inteligência estratégica, inovação tecnológica e impacto social.",
-   porq:"Instituições inovadoras assumem protagonismo regional; transformar conhecimento em soluções para a sociedade.",
-   desc:"Inteligência territorial, inovação tecnológica aplicada, inovação social, desenvolvimento regional, articulação institucional e dados estratégicos."},
-  {num:5,cor:"#533B8B",nome:"Governança, Controle e Compliance",
-   obj:"Fortalecer a segurança institucional, a transparência e a sustentabilidade.",
-   porq:"Maior credibilidade, segurança e capacidade de expansão institucional.",
-   desc:"Fortalecimento da governança, gestão de riscos, compliance, modernização de controles internos, transparência e melhoria contínua."}
-];
+<footer>
+</footer>
 
-const SETORES=[
-  {nome:"Administração",cor:"c-adm",hex:"#f59e0b"},
-  {nome:"Projetos",cor:"c-proj",hex:"#22c55e"},
-  {nome:"Controle Interno",cor:"c-ctrl",hex:"#3b82f6"},
-  {nome:"Inovação",cor:"c-inov",hex:"#E6650A"},
-  {nome:"Materiais e Compras",cor:"c-mat",hex:"#a855f7"}
-];
-
-const PARKING=[
-  {txt:"Participação na oficina: por pessoa ou por setor?",enc:"",status:"Em aberto"},
-  {txt:"Por quanto tempo podemos contar com a presença do Prof. Aldo?",enc:"",status:"Em aberto"},
-  {txt:"Relação FUNPEC–UFRN: como descrever melhor? (Provável encaixe no Eixo 2 · AGIR Mista)",enc:"",status:"Em aberto"}
-];
-
-let parkingItems=[...PARKING];
-let pickedColor="c-adm";
-let selectedTemp=0;
-let userName="", userSetor="";
-
-function entrar(){
-  const nome=document.getElementById('nome-input').value.trim();
-  const setor=document.getElementById('setor-input').value;
-  if(!nome){alert('Por favor, digite seu nome.');return;}
-  if(!setor){alert('Por favor, selecione seu setor.');return;}
-  userName=nome; userSetor=setor;
-  document.getElementById('entrada').style.display='none';
-  document.getElementById('user-badge').style.display='flex';
-  document.getElementById('user-nome').textContent=nome;
-  document.getElementById('user-setor').textContent=setor;
-  // pré-selecionar cor do setor
-  const idx=SETORES.findIndex(s=>s.nome===setor);
-  if(idx>=0){
-    pickedColor=SETORES[idx].cor;
-    document.querySelectorAll('.color-option').forEach((el,i)=>{
-      el.classList.toggle('active-color',i===idx);
-    });
-  }
-}
-
-function go(n){
-  document.querySelectorAll('.frame').forEach((f,i)=>f.classList.toggle('active',i===n));
-  document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',i===n));
-  document.getElementById('prog').style.width=Math.round((n/6)*100)+'%';
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function buildEixoSummary(){
-  document.getElementById('eixos-summary').innerHTML=EIXOS.map(e=>
-    `<div class="eixo-pill" onclick="go(1)">
-      <div class="eixo-num" style="background:${e.cor}">${e.num}</div>
-      <span style="font-weight:600;color:#1F3A5F">${e.nome}</span>
-    </div>`).join('');
-}
-
-function buildEixosCards(){
-  document.getElementById('eixos-cards').innerHTML=EIXOS.map(e=>
-    `<div class="eixo-card" style="border-left-color:${e.cor}">
-      <div class="eixo-card-head">
-        <div class="eixo-num" style="background:${e.cor};width:32px;height:32px;font-size:14px">${e.num}</div>
-        <div class="eixo-card-name">${e.nome}</div>
-      </div>
-      <div class="grid3">
-        <div><div class="label">Objetivo</div><textarea id="e${e.num}-obj">${e.obj}</textarea></div>
-        <div><div class="label">Por quê este eixo?</div><textarea id="e${e.num}-porq">${e.porq}</textarea></div>
-        <div><div class="label">Descrição e componentes</div><textarea id="e${e.num}-desc">${e.desc}</textarea></div>
-      </div>
-    </div>`).join('');
-}
-
-function buildPerguntasCols(){
-  document.getElementById('perguntas-cols').innerHTML=EIXOS.map(e=>
-    `<div class="card">
-      <div class="card-title">
-        <div class="eixo-num" style="background:${e.cor};width:22px;height:22px;font-size:11px">${e.num}</div>
-        ${e.nome}
-      </div>
-      <div class="post-it-area" id="pa-${e.num}"></div>
-      <div class="add-row">
-        <input type="text" id="pi-${e.num}" placeholder="Minha pergunta sobre este eixo..." onkeydown="if(event.key==='Enter')addPergunta(${e.num})">
-        <button class="btn-add" onclick="addPergunta(${e.num})"><i class="ti ti-plus" aria-hidden="true"></i></button>
-      </div>
-    </div>`).join('');
-}
-
-function addPergunta(n){
-  const inp=document.getElementById('pi-'+n);
-  const txt=inp.value.trim();
-  if(!txt)return;
-  const area=document.getElementById('pa-'+n);
-  const d=document.createElement('div');
-  d.className='post-it '+pickedColor;
-  const autor=userName?` — ${userName} (${userSetor})`:'';
-  d.innerHTML=`<span>${txt}<em style="display:block;font-size:11px;opacity:.7;margin-top:3px">${autor}</em></span><span class="post-it-del" onclick="this.parentElement.remove()" title="remover">×</span>`;
-  area.appendChild(d);
-  inp.value=''; inp.focus();
-}
-
-function pickColor(el){
-  document.querySelectorAll('.color-option').forEach(d=>d.classList.remove('active-color'));
-  el.classList.add('active-color');
-  pickedColor=el.dataset.color;
-}
-
-function buildMatriz3a(){
-  document.getElementById('matriz3a').innerHTML=SETORES.map((s,si)=>
-    `<div class="eixo-card" style="border-left-color:${s.hex}">
-      <div class="setor-label" style="background:${s.hex}20;color:${s.hex};display:inline-flex;align-items:center;gap:6px">
-        <div style="width:10px;height:10px;border-radius:50%;background:${s.hex}"></div>${s.nome}
-      </div>
-      <div class="cols-5">
-        ${EIXOS.map(e=>`
-          <div>
-            <div class="eixo-col-head">E${e.num} · ${e.nome.split(' ').slice(0,3).join(' ')}</div>
-            <div class="matriz-cell"><textarea id="m3a-${si}-${e.num}" placeholder="Como contribui / como o eixo ajuda este setor..."></textarea></div>
-          </div>`).join('')}
-      </div>
-    </div>`).join('');
-}
-
-function buildMatriz3b(){
-  document.getElementById('matriz3b').innerHTML=EIXOS.map(e=>
-    `<div class="eixo-card" style="border-left-color:${e.cor}">
-      <div class="eixo-card-head">
-        <div class="eixo-num" style="background:${e.cor};width:32px;height:32px;font-size:14px">${e.num}</div>
-        <div class="eixo-card-name">${e.nome}</div>
-      </div>
-      <div class="grid3">
-        <div><div class="label">Como contribui com a Fundação</div><textarea id="b${e.num}-contrib" placeholder="Descreva o valor gerado para a Fundação..."></textarea></div>
-        <div><div class="label">Exemplo concreto</div><textarea id="b${e.num}-ex" placeholder="Ex.: captação do edital X em 2025..."></textarea></div>
-        <div><div class="label">Indicador / efeito esperado</div><textarea id="b${e.num}-kpi" placeholder="Ex.: +20% na captação de projetos..."></textarea></div>
-      </div>
-    </div>`).join('');
-}
-
-function buildParking(){
-  document.getElementById('parking-list').innerHTML=parkingItems.length===0
-    ?'<p style="font-size:13px;color:#9ca3af;text-align:center;padding:20px">Nenhuma dúvida registrada ainda.</p>'
-    :parkingItems.map((it,i)=>`
-    <div class="parking-item">
-      <div class="parking-num">${i+1}</div>
-      <div>
-        <div style="font-size:13px;color:#1a1a2e;margin-bottom:6px;font-weight:500">${it.txt}</div>
-        <input type="text" placeholder="Encaminhamento / responsável..." value="${it.enc}" oninput="parkingItems[${i}].enc=this.value">
-      </div>
-      <select onchange="parkingItems[${i}].status=this.value;buildParking()">
-        <option ${it.status==='Em aberto'?'selected':''}>Em aberto</option>
-        <option ${it.status==='Em andamento'?'selected':''}>Em andamento</option>
-        <option ${it.status==='Resolvido'?'selected':''}>Resolvido</option>
-      </select>
-      <button onclick="removeParking(${i})" style="padding:6px 10px;font-size:12px;border:1px solid #fecaca;border-radius:8px;background:#fff;color:#ef4444;cursor:pointer"><i class="ti ti-trash" aria-hidden="true"></i></button>
-    </div>`).join('');
-  document.getElementById('pl-count').textContent=parkingItems.length;
-}
-
-function addParking(){
-  const inp=document.getElementById('pl-input');
-  const txt=inp.value.trim();
-  if(!txt)return;
-  parkingItems.push({txt,enc:'',status:'Em aberto'});
-  inp.value=''; buildParking();
-}
-
-function removeParking(i){
-  if(confirm('Remover esta dúvida?')){parkingItems.splice(i,1);buildParking();}
-}
-
-function setTemp(n){
-  selectedTemp=n;
-  const labels=['','Muito confusos','Ainda com dúvidas','Parcialmente alinhados','Bem alinhados','Totalmente alinhados!'];
-  document.getElementById('temp-label').textContent=labels[n];
-  document.querySelectorAll('.temp-btn').forEach((b,i)=>b.classList.toggle('sel',i+1<=n));
-}
-
-function exportar(){
-  const data=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  let txt='OFICINA FUNPEC 5.0 — RESUMO COMPLETO\n'+'='.repeat(50)+'\n';
-  txt+=`Gerado em: ${data}\n`;
-  if(userName) txt+=`Exportado por: ${userName} (${userSetor})\n`;
-  txt+='\n';
-  txt+='OS 5 EIXOS (versão atualizada)\n'+'-'.repeat(40)+'\n';
-  EIXOS.forEach(e=>{
-    const obj=document.getElementById('e'+e.num+'-obj')?.value||'';
-    const porq=document.getElementById('e'+e.num+'-porq')?.value||'';
-    const desc=document.getElementById('e'+e.num+'-desc')?.value||'';
-    txt+=`\nE${e.num} · ${e.nome}\nObjetivo: ${obj}\nPor quê: ${porq}\nDescrição: ${desc}\n`;
-  });
-  txt+='\n\nMATRIZ EIXO → FUNDAÇÃO\n'+'-'.repeat(40)+'\n';
-  EIXOS.forEach(e=>{
-    const contrib=document.getElementById('b'+e.num+'-contrib')?.value||'';
-    const ex=document.getElementById('b'+e.num+'-ex')?.value||'';
-    const kpi=document.getElementById('b'+e.num+'-kpi')?.value||'';
-    txt+=`\nE${e.num} · ${e.nome}\nContribuição: ${contrib}\nExemplo: ${ex}\nIndicador: ${kpi}\n`;
-  });
-  txt+='\n\nMATRIZ SETOR → EIXO\n'+'-'.repeat(40)+'\n';
-  SETORES.forEach((s,si)=>{
-    txt+=`\n${s.nome}\n`;
-    EIXOS.forEach(e=>{
-      const v=document.getElementById(`m3a-${si}-${e.num}`)?.value||'';
-      if(v) txt+=`  E${e.num}: ${v}\n`;
-    });
-  });
-  txt+='\n\nPARKING LOT\n'+'-'.repeat(40)+'\n';
-  parkingItems.forEach((it,i)=>txt+=`\n${i+1}. ${it.txt}\nEncaminhamento: ${it.enc||'—'}\nStatus: ${it.status}\n`);
-  txt+='\n\nSÍNTESE DA PLENÁRIA\n'+'-'.repeat(40)+'\n';
-  txt+=(document.getElementById('sintese-destaques')?.value||'(não preenchido)')+'\n\n';
-  txt+='ENCAMINHAMENTOS\n'+'-'.repeat(40)+'\n';
-  [1,2,3,4].forEach(i=>{const v=document.getElementById('enc'+i)?.value;if(v)txt+=`${i}. ${v}\n`;});
-  txt+=`\nTemperatura do grupo: ${selectedTemp||'—'}/5\n`;
-  txt+='\n'+'='.repeat(50)+'\nFUNPEC 5.0 — Da excelência em gestão à liderança em inovação e desenvolvimento.\n';
-  const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='FUNPEC_Oficina_Resumo_'+new Date().toISOString().slice(0,10)+'.txt';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-}
-
-// enter no parking lot
-document.addEventListener('DOMContentLoaded',()=>{
-  document.getElementById('pl-input').addEventListener('keydown',e=>{if(e.key==='Enter')addParking();});
-  document.getElementById('nome-input').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('setor-input').focus();});
-});
-
-buildEixoSummary();
-buildEixosCards();
-buildPerguntasCols();
-buildMatriz3a();
-buildMatriz3b();
-buildParking();
-</script>
 </body>
 </html>
